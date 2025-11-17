@@ -1,0 +1,1144 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AutoSaaS Lab – Automatizaciones para tu SaaS</title>
+  <meta name="description" content="Agencia especializada en automatizaciones para micro-SaaS. Ahorra tiempo, reduce costes y escala más rápido con procesos automáticos.">
+  <style>
+    :root {
+      --bg: #050814;
+      --bg-alt: #080d20;
+      --accent: #4ade80;
+      --accent-soft: rgba(74, 222, 128, 0.12);
+      --text: #f9fafb;
+      --muted: #9ca3af;
+      --border: #1f2937;
+      --danger: #f97373;
+      --card-radius: 18px;
+      --shadow-soft: 0 18px 45px rgba(0, 0, 0, 0.45);
+      --font-main: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text",
+        "Segoe UI", sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-main);
+      background: radial-gradient(circle at top, #111827 0, #020617 45%, #020617 100%);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .page {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    header {
+      border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+      backdrop-filter: blur(18px);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: linear-gradient(to bottom, rgba(2, 6, 23, 0.9), rgba(2, 6, 23, 0.75), transparent);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.85rem 0;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .logo-mark {
+      width: 28px;
+      height: 28px;
+      border-radius: 10px;
+      background: radial-gradient(circle at 20% 20%, #4ade80, #22c55e 45%, #16a34a 80%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: #022c22;
+      box-shadow: 0 0 25px rgba(74, 222, 128, 0.65);
+    }
+
+    .logo-text-main {
+      font-weight: 600;
+      font-size: 1rem;
+      letter-spacing: 0.03em;
+    }
+
+    .logo-sub {
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.8rem;
+      font-size: 0.9rem;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    .nav-cta {
+      padding: 0.4rem 0.9rem;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      font-size: 0.8rem;
+    }
+
+    .nav-cta span {
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    main {
+      flex: 1;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 3.5rem 0 3rem;
+    }
+
+    .hero-inner {
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) minmax(0, 1.2fr);
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.18rem 0.65rem;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.45);
+      background: rgba(15, 23, 42, 0.7);
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-bottom: 1.2rem;
+    }
+
+    .badge-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--accent);
+      box-shadow: 0 0 12px rgba(74, 222, 128, 0.8);
+    }
+
+    .badge-strong {
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    .hero-title {
+      font-size: clamp(2.1rem, 3.2vw, 2.8rem);
+      font-weight: 700;
+      letter-spacing: -0.04em;
+      margin-bottom: 0.8rem;
+    }
+
+    .hero-title span {
+      background: linear-gradient(to right, #4ade80, #a3e635);
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .hero-subtitle {
+      font-size: 0.98rem;
+      color: var(--muted);
+      max-width: 33rem;
+      margin-bottom: 1.6rem;
+    }
+
+    .hero-kpis {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.2rem;
+      margin-bottom: 1.7rem;
+    }
+
+    .kpi-item {
+      font-size: 0.78rem;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .kpi-highlight {
+      font-weight: 600;
+      color: var(--accent);
+      font-size: 0.9rem;
+    }
+
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.7rem;
+      align-items: center;
+      margin-bottom: 1.4rem;
+    }
+
+    .btn-primary {
+      border: none;
+      outline: none;
+      padding: 0.7rem 1.4rem;
+      border-radius: 999px;
+      background: radial-gradient(circle at 20% 0, #4ade80, #22c55e);
+      box-shadow: 0 16px 40px rgba(22, 163, 74, 0.5);
+      color: #022c22;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 18px 45px rgba(22, 163, 74, 0.65);
+    }
+
+    .btn-secondary {
+      padding: 0.6rem 1.2rem;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      background: rgba(15, 23, 42, 0.8);
+      font-size: 0.85rem;
+      cursor: pointer;
+      color: var(--muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .btn-secondary span {
+      font-size: 1rem;
+    }
+
+    .hero-note {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .hero-note strong {
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    .hero-right {
+      border-radius: 24px;
+      padding: 1.4rem 1.3rem;
+      background: radial-gradient(circle at top left, rgba(74, 222, 128, 0.12), rgba(15, 23, 42, 0.95));
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .hero-right-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.2rem;
+    }
+
+    .hero-right-title {
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+
+    .hero-right-pill {
+      padding: 0.3rem 0.7rem;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.45);
+      color: var(--muted);
+    }
+
+    .automation-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .automation-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.7rem 0.75rem;
+      border-radius: 12px;
+      border: 1px solid rgba(31, 41, 55, 0.95);
+      background: rgba(15, 23, 42, 0.9);
+    }
+
+    .automation-main {
+      display: flex;
+      flex-direction: column;
+      gap: 0.08rem;
+    }
+
+    .automation-label {
+      font-size: 0.8rem;
+    }
+
+    .automation-desc {
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    .automation-status {
+      font-size: 0.7rem;
+      padding: 0.25rem 0.6rem;
+      border-radius: 999px;
+      border: 1px solid rgba(55, 65, 81, 0.9);
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .automation-status.pending {
+      color: #fbbf24;
+      background: rgba(251, 191, 36, 0.1);
+      border-color: rgba(251, 191, 36, 0.7);
+    }
+
+    .hero-savings {
+      margin-top: 0.7rem;
+      padding: 0.75rem 0.85rem;
+      border-radius: 12px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px dashed rgba(148, 163, 184, 0.6);
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .hero-savings strong {
+      color: var(--accent);
+    }
+
+    /* Sections */
+    section {
+      padding: 2.5rem 0;
+    }
+
+    .section-header {
+      margin-bottom: 2rem;
+      text-align: left;
+    }
+
+    .section-kicker {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: var(--muted);
+      margin-bottom: 0.35rem;
+    }
+
+    .section-title {
+      font-size: 1.4rem;
+      font-weight: 600;
+      letter-spacing: -0.035em;
+      margin-bottom: 0.3rem;
+    }
+
+    .section-subtitle {
+      font-size: 0.9rem;
+      color: var(--muted);
+      max-width: 30rem;
+    }
+
+    /* Servicios */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.2rem;
+    }
+
+    .card {
+      background: rgba(15, 23, 42, 0.9);
+      border-radius: var(--card-radius);
+      border: 1px solid var(--border);
+      padding: 1.05rem 1rem;
+      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.35);
+      font-size: 0.85rem;
+    }
+
+    .card-tag {
+      display: inline-flex;
+      padding: 0.15rem 0.55rem;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      background: rgba(15, 23, 42, 0.95);
+      border: 1px solid rgba(55, 65, 81, 0.9);
+      color: var(--muted);
+      margin-bottom: 0.55rem;
+    }
+
+    .card-title {
+      font-weight: 500;
+      margin-bottom: 0.3rem;
+      font-size: 0.95rem;
+    }
+
+    .card-desc {
+      color: var(--muted);
+      margin-bottom: 0.6rem;
+    }
+
+    .card-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      margin-bottom: 0.7rem;
+    }
+
+    .card-list li::before {
+      content: "•";
+      margin-right: 0.35rem;
+      color: var(--accent);
+    }
+
+    .card-meta {
+      font-size: 0.75rem;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 0.2rem;
+    }
+
+    .card-meta strong {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    /* Proceso */
+    .process-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      gap: 1.6rem;
+    }
+
+    .process-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .step {
+      display: flex;
+      gap: 0.7rem;
+      align-items: flex-start;
+    }
+
+    .step-number {
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .step-main {
+      font-size: 0.85rem;
+    }
+
+    .step-title {
+      font-weight: 500;
+      margin-bottom: 0.12rem;
+    }
+
+    .step-text {
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+
+    .process-box {
+      padding: 1rem;
+      border-radius: var(--card-radius);
+      border: 1px dashed rgba(148, 163, 184, 0.8);
+      background: rgba(15, 23, 42, 0.9);
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .process-box strong {
+      color: var(--accent);
+    }
+
+    /* Planes */
+    .plans-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.1rem;
+    }
+
+    .plan {
+      padding: 1rem;
+      border-radius: var(--card-radius);
+      border: 1px solid var(--border);
+      background: rgba(15, 23, 42, 0.95);
+      font-size: 0.85rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .plan.featured {
+      border-color: rgba(74, 222, 128, 0.75);
+      box-shadow: 0 18px 50px rgba(22, 163, 74, 0.35);
+    }
+
+    .plan-label {
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-bottom: 0.25rem;
+    }
+
+    .plan-title {
+      font-weight: 600;
+      margin-bottom: 0.35rem;
+    }
+
+    .plan-price {
+      font-size: 1rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .plan-price span {
+      font-size: 0.8rem;
+      color: var(--muted);
+      font-weight: 400;
+    }
+
+    .plan-list {
+      list-style: none;
+      margin: 0.45rem 0 0.7rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      color: var(--muted);
+    }
+
+    .plan-list li::before {
+      content: "✓";
+      margin-right: 0.35rem;
+      color: var(--accent);
+    }
+
+    .plan-tag {
+      position: absolute;
+      top: 0.6rem;
+      right: 0.7rem;
+      font-size: 0.68rem;
+      padding: 0.15rem 0.5rem;
+      border-radius: 999px;
+      background: rgba(74, 222, 128, 0.12);
+      color: var(--accent);
+      border: 1px solid rgba(74, 222, 128, 0.8);
+    }
+
+    /* FAQ */
+    .faq-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      gap: 1.5rem;
+    }
+
+    .faq-item {
+      padding: 0.65rem 0;
+      border-bottom: 1px solid rgba(30, 64, 175, 0.3);
+    }
+
+    .faq-q {
+      font-size: 0.85rem;
+      font-weight: 500;
+      margin-bottom: 0.15rem;
+    }
+
+    .faq-a {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    /* CTA final */
+    .cta-final {
+      padding: 2.2rem 1.7rem;
+      border-radius: 24px;
+      background: radial-gradient(circle at top, rgba(74, 222, 128, 0.16), rgba(15, 23, 42, 0.96));
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      box-shadow: var(--shadow-soft);
+      text-align: center;
+      margin-bottom: 2.5rem;
+    }
+
+    .cta-final-title {
+      font-size: 1.4rem;
+      font-weight: 600;
+      letter-spacing: -0.035em;
+      margin-bottom: 0.4rem;
+    }
+
+    .cta-final-subtitle {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 1.3rem;
+      max-width: 30rem;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .cta-final-note {
+      margin-top: 0.8rem;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    footer {
+      border-top: 1px solid rgba(30, 64, 175, 0.45);
+      padding: 1.4rem 0 2rem;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+    }
+
+    .footer-links a {
+      color: var(--muted);
+    }
+
+    .footer-links a:hover {
+      color: var(--text);
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .hero-inner {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .hero-right {
+        order: -1;
+      }
+
+      .services-grid,
+      .plans-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .process-grid,
+      .faq-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .nav-links {
+        display: none;
+      }
+
+      .hero {
+        padding-top: 2.4rem;
+      }
+
+      .services-grid,
+      .plans-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .cta-final {
+        padding: 1.8rem 1.2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <div class="container">
+        <nav class="nav">
+          <div class="logo">
+            <div class="logo-mark">A</div>
+            <div>
+              <div class="logo-text-main">AutoSaaS Lab</div>
+              <div class="logo-sub">Automatizaciones para SaaS</div>
+            </div>
+          </div>
+          <div class="nav-links">
+            <a href="#servicios">Servicios</a>
+            <a href="#proceso">Cómo trabajamos</a>
+            <a href="#planes">Planes</a>
+            <a href="#faq">FAQ</a>
+            <a href="#contacto" class="nav-cta">
+              Desde <span>29 €</span>
+            </a>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <!-- HERO -->
+      <section class="hero" id="inicio">
+        <div class="container">
+          <div class="hero-inner">
+            <div>
+              <div class="badge">
+                <span class="badge-dot"></span>
+                <span>Automatizaciones reales para SaaS reales</span>
+                <span class="badge-strong">Hecho a medida</span>
+              </div>
+
+              <h1 class="hero-title">
+                Automatiza tu <span>SaaS</span> en 24h y deja que el sistema haga el trabajo repetitivo.
+              </h1>
+              <p class="hero-subtitle">
+                Diseñamos y construimos automatizaciones para founders de micro-SaaS: onboarding, soporte,
+                marketing y operaciones. Menos tareas manuales, más crecimiento.
+              </p>
+
+              <div class="hero-kpis">
+                <div class="kpi-item">
+                  <span class="kpi-highlight">&lt; 24h</span> primera automatización funcionando
+                </div>
+                <div class="kpi-item">
+                  <span class="kpi-highlight">+3 h/día</span> liberadas de tareas repetitivas
+                </div>
+                <div class="kpi-item">
+                  <span class="kpi-highlight">0 código</span> para mantenerlo
+                </div>
+              </div>
+
+              <div class="hero-cta-row">
+                <!-- REEMPLAZA href POR TU ENLACE REAL (WhatsApp, email, Calendly, etc.) -->
+                <a href="https://wa.me/000000000000" class="btn-primary">
+                  Agenda una llamada de 15'
+                  <span>→</span>
+                </a>
+                <a href="#planes" class="btn-secondary">
+                  Ver ejemplos y precios
+                  <span>↓</span>
+                </a>
+              </div>
+
+              <p class="hero-note">
+                <strong>Sin compromiso:</strong> si en la llamada no vemos claro el ROI, te decimos que no.
+              </p>
+            </div>
+
+            <aside class="hero-right">
+              <div class="hero-right-header">
+                <div>
+                  <div class="hero-right-title">Panel de automatizaciones</div>
+                  <div style="font-size: 0.75rem; color: var(--muted);">
+                    Vista simplificada de lo que podemos construir para tu SaaS
+                  </div>
+                </div>
+                <div class="hero-right-pill">SaaS mode · ON</div>
+              </div>
+
+              <div class="automation-list">
+                <div class="automation-item">
+                  <div class="automation-main">
+                    <div class="automation-label">Onboarding automatizado</div>
+                    <div class="automation-desc">Emails + tareas internas cuando entra un usuario nuevo.</div>
+                  </div>
+                  <div class="automation-status">Activo</div>
+                </div>
+                <div class="automation-item">
+                  <div class="automation-main">
+                    <div class="automation-label">Alertas de churn</div>
+                    <div class="automation-desc">Detecta riesgo de baja y lanza acciones de recuperación.</div>
+                  </div>
+                  <div class="automation-status pending">En diseño</div>
+                </div>
+                <div class="automation-item">
+                  <div class="automation-main">
+                    <div class="automation-label">Soporte inteligente</div>
+                    <div class="automation-desc">Centraliza tickets y respuestas frecuentes.</div>
+                  </div>
+                  <div class="automation-status">Activo</div>
+                </div>
+              </div>
+
+              <div class="hero-savings">
+                <strong>Resultado esperado:</strong> menos horas en tareas repetitivas, más foco en producto y ventas,
+                con automatizaciones que puedes revisar y entender sin saber programar.
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- SERVICIOS -->
+      <section id="servicios">
+        <div class="container">
+          <div class="section-header">
+            <div class="section-kicker">Qué hacemos</div>
+            <h2 class="section-title">Automatizaciones que tocan el núcleo de tu SaaS.</h2>
+            <p class="section-subtitle">
+              No hacemos automatizaciones genéricas. Partimos de tu producto, tus métricas y tus cuellos de botella
+              reales.
+            </p>
+          </div>
+
+          <div class="services-grid">
+            <article class="card">
+              <div class="card-tag">Onboarding & Activación</div>
+              <h3 class="card-title">Flujos de onboarding que no se olvidan de tus usuarios.</h3>
+              <p class="card-desc">
+                Automatizamos la bienvenida, activación y primeros pasos del usuario usando tus herramientas actuales.
+              </p>
+              <ul class="card-list">
+                <li>Cadena de emails de activación</li>
+                <li>Notificaciones internas cuando entra un lead</li>
+                <li>Segmentación según comportamiento</li>
+              </ul>
+              <div class="card-meta">
+                <span>Ideal para SaaS en fase de crecimiento.</span>
+                <span><strong>Desde 79 €</strong></span>
+              </div>
+            </article>
+
+            <article class="card">
+              <div class="card-tag">Soporte & Operaciones</div>
+              <h3 class="card-title">Menos tickets manuales, más claridad.</h3>
+              <p class="card-desc">
+                Enlazamos tu soporte (email, chat, forms) con un sistema ordenado que no te obligue a vivir en la bandeja de entrada.
+              </p>
+              <ul class="card-list">
+                <li>Enrutado automático de tickets</li>
+                <li>Respuestas preconfiguradas</li>
+                <li>Resumen semanal de incidencias</li>
+              </ul>
+              <div class="card-meta">
+                <span>Reduce mucho el ruido diario.</span>
+                <span><strong>Desde 59 €</strong></span>
+              </div>
+            </article>
+
+            <article class="card">
+              <div class="card-tag">Métricas & Reporting</div>
+              <h3 class="card-title">Dashboards que se actualizan solos.</h3>
+              <p class="card-desc">
+                Conecta tus fuentes de datos y obtén un panel con MRR, churn, activación y uso… sin tocar hojas de cálculo.
+              </p>
+              <ul class="card-list">
+                <li>Integración con Stripe / Paddle</li>
+                <li>Eventos clave de producto</li>
+                <li>Panel en Notion / Airtable / Looker Studio</li>
+              </ul>
+              <div class="card-meta">
+                <span>Visibilidad sin fricción.</span>
+                <span><strong>Desde 99 €</strong></span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- PROCESO -->
+      <section id="proceso">
+        <div class="container">
+          <div class="section-header">
+            <div class="section-kicker">Proceso</div>
+            <h2 class="section-title">Cómo trabajamos contigo.</h2>
+            <p class="section-subtitle">
+              Queremos automatizaciones útiles, no “cosas chulas”. Por eso el proceso es corto y muy concreto.
+            </p>
+          </div>
+
+          <div class="process-grid">
+            <div class="process-steps">
+              <div class="step">
+                <div class="step-number">1</div>
+                <div class="step-main">
+                  <div class="step-title">Llamada de 15 minutos</div>
+                  <p class="step-text">
+                    Entendemos tu SaaS, tu stack y en qué parte del funnel se pierde más tiempo: leads, soporte,
+                    reporting…
+                  </p>
+                </div>
+              </div>
+
+              <div class="step">
+                <div class="step-number">2</div>
+                <div class="step-main">
+                  <div class="step-title">Propuesta mini (1–2 automatizaciones)</div>
+                  <p class="step-text">
+                    Te proponemos la automatización inicial, sus pasos, herramientas y qué puedes esperar al activarla.
+                  </p>
+                </div>
+              </div>
+
+              <div class="step">
+                <div class="step-number">3</div>
+                <div class="step-main">
+                  <div class="step-title">Implementación en &lt; 24h</div>
+                  <p class="step-text">
+                    Construimos el flujo en Make, n8n, Zapier u otras herramientas no-code y lo dejamos listo en tu
+                    cuenta.
+                  </p>
+                </div>
+              </div>
+
+              <div class="step">
+                <div class="step-number">4</div>
+                <div class="step-main">
+                  <div class="step-title">Documentación & ajustes</div>
+                  <p class="step-text">
+                    Entregamos un mapa simple del flujo, vídeo corto si hace falta y ajustamos detalles hasta que tenga
+                    sentido para ti.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="process-box">
+              <p>
+                <strong>Herramientas que solemos usar:</strong> Make, n8n, Zapier, Notion, Airtable, Stripe, Slack,
+                Gmail, Webhooks internos, APIs de tu propio SaaS.
+              </p>
+              <p style="margin-top: 0.6rem;">
+                Si ya tienes algo montado, no empezamos de cero: revisamos lo que tienes y lo reordenamos para que sea
+                más robusto y fácil de mantener.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PLANES -->
+      <section id="planes">
+        <div class="container">
+          <div class="section-header">
+            <div class="section-kicker">Planes orientativos</div>
+            <h2 class="section-title">Empieza pequeño, escala cuando tenga sentido.</h2>
+            <p class="section-subtitle">
+              No somos una “agencia enterprise”. Trabajamos con founders y equipos pequeños que necesitan impacto
+              rápido.
+            </p>
+          </div>
+
+          <div class="plans-grid">
+            <article class="plan">
+              <div class="plan-label">Primer contacto</div>
+              <h3 class="plan-title">Starter Automation</h3>
+              <div class="plan-price">
+                29 € <span>/ pago único</span>
+              </div>
+              <ul class="plan-list">
+                <li>1 automatización simple (ej: email de bienvenida)</li>
+                <li>Configuración en tu herramienta</li>
+                <li>Guía rápida para editar textos</li>
+              </ul>
+              <p style="font-size: 0.78rem; color: var(--muted);">
+                Perfecto para testear cómo trabajamos juntos sin compromiso.
+              </p>
+            </article>
+
+            <article class="plan featured">
+              <div class="plan-tag">Más elegido</div>
+              <div class="plan-label">Optimización real</div>
+              <h3 class="plan-title">Growth Pack</h3>
+              <div class="plan-price">
+                149 € <span>/ proyecto</span>
+              </div>
+              <ul class="plan-list">
+                <li>Hasta 3 automatizaciones conectadas</li>
+                <li>Onboarding o soporte + métricas básicas</li>
+                <li>Revisión conjunta en una videollamada</li>
+              </ul>
+              <p style="font-size: 0.78rem; color: var(--muted);">
+                Ideal si ya tienes usuarios y quieres dejar de apagar fuegos manualmente.
+              </p>
+            </article>
+
+            <article class="plan">
+              <div class="plan-label">Continuidad</div>
+              <h3 class="plan-title">Retainer mensual</h3>
+              <div class="plan-price">
+                Desde 249 € <span>/ mes</span>
+              </div>
+              <ul class="plan-list">
+                <li>Nuevas automatizaciones cada mes</li>
+                <li>Mantenimiento de las existentes</li>
+                <li>Soporte directo por chat</li>
+              </ul>
+              <p style="font-size: 0.78rem; color: var(--muted);">
+                Para SaaS en fase de crecimiento constante que necesitan un “equipo de automatización” sin contratar.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section id="faq">
+        <div class="container">
+          <div class="section-header">
+            <div class="section-kicker">Preguntas frecuentes</div>
+            <h2 class="section-title">Lo que suelen preguntar los founders.</h2>
+          </div>
+
+          <div class="faq-grid">
+            <div>
+              <div class="faq-item">
+                <div class="faq-q">¿Necesito saber programar para mantener las automatizaciones?</div>
+                <div class="faq-a">
+                  No. Las dejamos lo más visual posible y documentadas. Si usas Make, n8n o Zapier verás bloques claros
+                  que puedes activar/desactivar sin tocar código.
+                </div>
+              </div>
+              <div class="faq-item">
+                <div class="faq-q">¿Qué pasa si ya tengo automatizaciones montadas?</div>
+                <div class="faq-a">
+                  Revisamos lo que tienes, detectamos puntos frágiles y proponemos mejoras. No hace falta tirar nada
+                  si está funcionando.
+                </div>
+              </div>
+              <div class="faq-item">
+                <div class="faq-q">¿Trabajáis con cualquier tipo de SaaS?</div>
+                <div class="faq-a">
+                  Nos centramos en micro-SaaS y SaaS B2B pequeños/medianos. Si tu producto es muy específico, vemos
+                  juntos si tiene sentido en la llamada inicial.
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <div class="faq-item">
+                <div class="faq-q">¿Cómo se paga?</div>
+                <div class="faq-a">
+                  Por lo general, pedimos el 100% por adelantado para los packs pequeños y 50/50 para proyectos más
+                  grandes. Facturación simple y transparente.
+                </div>
+              </div>
+              <div class="faq-item">
+                <div class="faq-q">¿Y si después quiero cambiar textos o condiciones?</div>
+                <div class="faq-a">
+                  En la entrega te indicamos exactamente dónde modificar textos, tiempos de espera, condiciones de los
+                  triggers, etc. Así no dependes de nosotros para cambios pequeños.
+                </div>
+              </div>
+              <div class="faq-item">
+                <div class="faq-q">¿Podemos empezar solo con una cosa muy pequeña?</div>
+                <div class="faq-a">
+                  Claro. Para eso existe el plan <strong>Starter Automation (29 €)</strong>. Si después quieres ampliar,
+                  descontamos parte de ese importe del siguiente pack.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CTA FINAL / CONTACTO -->
+      <section id="contacto">
+        <div class="container">
+          <div class="cta-final">
+            <h2 class="cta-final-title">¿Automatizamos la parte más pesada de tu SaaS?</h2>
+            <p class="cta-final-subtitle">
+              Cuéntame en 2–3 frases qué parte de tu día te roba más tiempo y te propongo una automatización inicial
+              en la primera llamada.
+            </p>
+            <div class="hero-cta-row" style="justify-content: center;">
+              <!-- REEMPLAZA href POR TU ENLACE REAL -->
+              <a href="mailto:tuemail@tudominio.com?subject=Quiero%20automatizar%20mi%20SaaS" class="btn-primary">
+                Escríbeme por email
+                <span>✉️</span>
+              </a>
+              <a href="https://wa.me/000000000000" class="btn-secondary">
+                O háblame por WhatsApp
+                <span>💬</span>
+              </a>
+            </div>
+            <p class="cta-final-note">
+              Cuanto más concreto seas (“pierdo 2h/día haciendo X”), más fácil será proponerte algo que te ahorre tiempo
+              de verdad.
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="container">
+        <div class="footer-inner">
+          <div>© <span id="year"></span> AutoSaaS Lab. Automatizaciones para SaaS.</div>
+          <div class="footer-links">
+            <a href="#inicio">Inicio</a>
+            <a href="#servicios">Servicios</a>
+            <a href="#planes">Planes</a>
+            <a href="mailto:tuemail@tudominio.com">Contacto</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    // Año automático en el footer
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
